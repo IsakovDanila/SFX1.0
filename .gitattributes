@@ -1,0 +1,9 @@
+# Windows-скрипты должны иметь CRLF в рабочей копии ВСЕГДА.
+# Без этого cmd.exe ломается на LF-only .bat:
+#   "The syntax of the command is incorrect" или скрипт молча не работает.
+# Именно так уже было с install-ml.bat и start-backend-clap.bat.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Unix-скрипты наоборот: CRLF сломает shebang "bad interpreter".
+*.sh text eol=lf
