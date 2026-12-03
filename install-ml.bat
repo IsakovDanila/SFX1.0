@@ -34,12 +34,22 @@ if defined RAM_BYTES (
 
 if "%WEIGHTS_ONLY%"=="1" goto weights
 
-echo == [1/3] torch ==
-python -m pip install --upgrade torch torchvision %TORCH_ARGS%
+REM Окружение: .venv-clap / .venv / venv, иначе системный python
+call "%~dp0_venv.bat"
+if not defined SFX_PY set "SFX_PY=python"
+
+echo == [1/4] numpy 1.x ==
+REM laion-clap требует numpy<2.0. Без этого шага pip пытается откатить
+REM numpy и молча падает на конфликте с уже установленными пакетами.
+"%SFX_PY%" -m pip install "numpy>=1.26,<2.0"
 if errorlevel 1 goto fail
 
-echo == [2/3] laion-clap ==
-python -m pip install -r "%~dp0backend\requirements-ml.txt"
+echo == [2/4] torch (CPU) ==
+"%SFX_PY%" -m pip install --upgrade torch torchvision %TORCH_ARGS%
+if errorlevel 1 goto fail
+
+echo == [3/4] laion-clap ==
+"%SFX_PY%" -m pip install -r "%~dp0backend\requirements-ml.txt"
 if errorlevel 1 goto fail
 
 :weights
@@ -48,7 +58,7 @@ if "%FETCH_WEIGHTS%"=="0" (
   goto done
 )
 
-echo == [3/3] веса CLAP ^(~1.9 ГБ, один раз^) ==
+echo == [4/4] веса CLAP ^(~1.9 ГБ, один раз^) ==
 if not exist "%SFX_CLAP_DIR%" mkdir "%SFX_CLAP_DIR%"
 if exist "%CKPT%" (
   echo    уже скачаны: %CKPT%

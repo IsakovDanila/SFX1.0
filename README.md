@@ -17,9 +17,18 @@
 
 ## Быстрый старт
 
-**Windows:** двойной клик `install.bat` (один раз), затем `start-backend.bat`
-и `start-frontend.bat`. **Mac/Linux:** `./install.sh`, `./start-backend.sh`,
-`./start-frontend.sh`. Либо вручную:
+**Windows:** двойной клик `install.bat` (один раз), затем `start-all.bat` —
+он поднимет бэкенд и фронтенд в двух окнах. По отдельности:
+`start-backend.bat` и `start-frontend.bat`. Для CLAP: `install-ml.bat`,
+затем `start-all.bat --clap`.
+
+**Mac/Linux:** `./install.sh`, `./start-backend.sh`, `./start-frontend.sh`.
+
+Скрипты сами находят venv в `.venv-clap` / `.venv` / `venv` (переменная
+`SFX_VENV` задаёт путь явно) и вызывают пакеты через `python -m pip` /
+`python -m uvicorn` — активировать окружение вручную не нужно.
+
+Либо вручную:
 
 ```bash
 # 1. Бэкенд
